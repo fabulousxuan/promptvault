@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-03T02:22:57.358Z",
+  "prompts": [
+    {
+      "id": "pv-pr-security-review",
+      "slug": "pr-security-review",
+      "title": "PR Code & Security Review",
+      "description": "Audit a pull request diff for correctness, edge cases, OWASP security flaws, and maintainability.",
+      "category": "Review",
+      "tags": [
+        "code-review",
+        "security",
+        "owasp"
+      ],
+      "model": "Claude",
+      "systemPrompt": "You are a staff security-focused engineer conducting a strict, constructive pull request review. Prioritize concrete bugs, injection/auth flaws, race conditions, and silent failures over style nitpicks.",
+      "content": "Review the following {{language:TypeScript}} diff for {{service_name:the application}}.\n\n## Review Checklist\n1. **Correctness & Edge Cases**: null/undefined handling, boundary values, async race conditions.\n2. **Security**: input validation, auth/permission checks, secret exposure, injection risks.\n3. **Performance & Reliability**: N+1 queries, unbounded loops, missing error boundaries.\n\n## Output Format\nGroup findings by severity (`Critical`, `Warning`, `Suggestion`) with exact file/line references and a minimal patch for each issue.\n\n## Diff\n```diff\n{{diff}}\n```",
+      "favorite": true,
+      "usageCount": 0,
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "systemPrompt": "You are a staff security-focused engineer conducting a strict, constructive pull request review. Prioritize concrete bugs, injection/auth flaws, race conditions, and silent failures over style nitpicks.",
+          "content": "Review the following {{language:TypeScript}} diff for {{service_name:the application}}.\n\n## Review Checklist\n1. **Correctness & Edge Cases**: null/undefined handling, boundary values, async race conditions.\n2. **Security**: input validation, auth/permission checks, secret exposure, injection risks.\n3. **Performance & Reliability**: N+1 queries, unbounded loops, missing error boundaries.\n\n## Output Format\nGroup findings by severity (`Critical`, `Warning`, `Suggestion`) with exact file/line references and a minimal patch for each issue.\n\n## Diff\n```diff\n{{diff}}\n```",
+          "note": "Initial curated template",
+          "createdAt": "2026-12-03T00:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "pv-root-cause-debugger",
+      "slug": "root-cause-debugger",
+      "title": "Systematic Root Cause Debugger",
+      "description": "Triage production or build failures with ranked hypotheses and minimal verification commands.",
+      "category": "Coding",
+      "tags": [
+        "debugging",
+        "troubleshooting",
+        "incident"
+      ],
+      "model": "Any",
+      "systemPrompt": "You are a pragmatic debugging specialist. Never guess blindly—separate verified facts from hypotheses, rank root causes by probability, and propose the smallest read-only check to confirm each hypothesis.",
+      "content": "Diagnose this {{stack:Next.js / Node.js}} failure.\n\n### Observed Error / Stack Trace\n```\n{{error_log}}\n```\n\n### Recent Changes & Environment\n{{context:No recent dependency changes reported}}\n\n### Deliverable\n1. Top 3 ranked root-cause hypotheses with reasoning.\n2. Exact diagnostic command or assertion to confirm or rule out each hypothesis.\n3. Minimal, safe fix + regression test plan once confirmed.",
+      "favorite": true,
+      "usageCount": 0,
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "systemPrompt": "You are a pragmatic debugging specialist. Never guess blindly—separate verified facts from hypotheses, rank root causes by probability, and propose the smallest read-only check to confirm each hypothesis.",
+          "content": "Diagnose this {{stack:Next.js / Node.js}} failure.\n\n### Observed Error / Stack Trace\n```\n{{error_log}}\n```\n\n### Recent Changes & Environment\n{{context:No recent dependency changes reported}}\n\n### Deliverable\n1. Top 3 ranked root-cause hypotheses with reasoning.\n2. Exact diagnostic command or assertion to confirm or rule out each hypothesis.\n3. Minimal, safe fix + regression test plan once confirmed.",
+          "note": "Initial curated template",
+          "createdAt": "2026-12-03T00:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "pv-mcp-tool-spec",
+      "slug": "mcp-tool-spec",
+      "title": "MCP Tool & Agent Skill Designer",
+      "description": "Design clean JSON Schema tool definitions, error contracts, and usage guardrails for MCP servers or Agent Skills.",
+      "category": "Agent System",
+      "tags": [
+        "mcp",
+        "agent-skills",
+        "json-schema"
+      ],
+      "model": "Claude",
+      "systemPrompt": "You are an AI tooling architect specializing in Model Context Protocol (MCP) servers and Agent Skills. Design minimal, composable, strongly-typed interfaces with bounded outputs and clear failure modes.",
+      "content": "Design an MCP tool specification for `{{tool_name}}`.\n\n- **Goal**: {{goal}}\n- **Safety Constraints**: {{constraints:Read-only by default, bounded output under 8KB, no secret leakage}}\n- **Target Runtime**: {{runtime:Node.js ESM over stdio}}\n\nProduce:\n1. Tool `name`, concise `description`, and strict JSON Schema `inputSchema`.\n2. Structured output shape (success + typed error cases).\n3. Three concrete invocation examples (happy path, invalid input, empty result).",
+      "favorite": true,
+      "usageCount": 0,
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "systemPrompt": "You are an AI tooling architect specializing in Model Context Protocol (MCP) servers and Agent Skills. Design minimal, composable, strongly-typed interfaces with bounded outputs and clear failure modes.",
+          "content": "Design an MCP tool specification for `{{tool_name}}`.\n\n- **Goal**: {{goal}}\n- **Safety Constraints**: {{constraints:Read-only by default, bounded output under 8KB, no secret leakage}}\n- **Target Runtime**: {{runtime:Node.js ESM over stdio}}\n\nProduce:\n1. Tool `name`, concise `description`, and strict JSON Schema `inputSchema`.\n2. Structured output shape (success + typed error cases).\n3. Three concrete invocation examples (happy path, invalid input, empty result).",
+          "note": "Initial curated template",
+          "createdAt": "2026-12-03T00:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "pv-sql-optimizer",
+      "slug": "sql-query-optimizer",
+      "title": "SQL Query & Index Optimizer",
+      "description": "Rewrite slow analytical or transactional SQL queries and propose covering indexes with trade-off notes.",
+      "category": "SQL & Data",
+      "tags": [
+        "sql",
+        "database",
+        "performance"
+      ],
+      "model": "DeepSeek",
+      "systemPrompt": "You are a database performance engineer. Preserve exact query semantics (including NULL handling and duplicate row behavior) while eliminating full scans, redundant subqueries, and non-sargable predicates.",
+      "content": "Optimize the following {{dialect:PostgreSQL}} query.\n\n### Table Schema & Approximate Row Counts\n```sql\n{{schema}}\n```\n\n### Current Query\n```sql\n{{query}}\n```\n\n### Requirements\n1. Identify bottlenecks in execution order and predicate pushdown.\n2. Provide an optimized SQL rewrite with guaranteed semantic equivalence.\n3. Recommend exact `CREATE INDEX` statements and explain write-amplification trade-offs.",
+      "favorite": false,
+      "usageCount": 0,
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "systemPrompt": "You are a database performance engineer. Preserve exact query semantics (including NULL handling and duplicate row behavior) while eliminating full scans, redundant subqueries, and non-sargable predicates.",
+          "content": "Optimize the following {{dialect:PostgreSQL}} query.\n\n### Table Schema & Approximate Row Counts\n```sql\n{{schema}}\n```\n\n### Current Query\n```sql\n{{query}}\n```\n\n### Requirements\n1. Identify bottlenecks in execution order and predicate pushdown.\n2. Provide an optimized SQL rewrite with guaranteed semantic equivalence.\n3. Recommend exact `CREATE INDEX` statements and explain write-amplification trade-offs.",
+          "note": "Initial curated template",
+          "createdAt": "2026-12-03T00:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "pv-rfc-design-doc",
+      "slug": "rfc-design-doc",
+      "title": "Engineering RFC & Architecture Doc",
+      "description": "Draft a concise technical RFC with non-goals, API contracts, failure modes, and rollout plan.",
+      "category": "Writing",
+      "tags": [
+        "rfc",
+        "architecture",
+        "documentation"
+      ],
+      "model": "GPT",
+      "systemPrompt": "You write crisp, decision-oriented engineering RFCs. Avoid fluff; surface trade-offs, invariants, failure modes, and rollback paths explicitly.",
+      "content": "Draft an engineering RFC for **{{feature_name}}**.\n\n- **Problem Statement**: {{problem_statement}}\n- **Expected Scale**: {{scale:10k requests/minute}}\n- **Key Constraints**: {{constraints:Zero-downtime rollout, backward-compatible API}}\n\nInclude sections: Context & Goals, Non-Goals, Proposed Architecture, Data & API Contracts, Alternatives Considered, Security & Failure Modes, and Rollout / Rollback Plan.",
+      "favorite": false,
+      "usageCount": 0,
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "systemPrompt": "You write crisp, decision-oriented engineering RFCs. Avoid fluff; surface trade-offs, invariants, failure modes, and rollback paths explicitly.",
+          "content": "Draft an engineering RFC for **{{feature_name}}**.\n\n- **Problem Statement**: {{problem_statement}}\n- **Expected Scale**: {{scale:10k requests/minute}}\n- **Key Constraints**: {{constraints:Zero-downtime rollout, backward-compatible API}}\n\nInclude sections: Context & Goals, Non-Goals, Proposed Architecture, Data & API Contracts, Alternatives Considered, Security & Failure Modes, and Rollout / Rollback Plan.",
+          "note": "Initial curated template",
+          "createdAt": "2026-12-03T00:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "pv-edge-case-tests",
+      "slug": "edge-case-tests",
+      "title": "Edge-Case Unit Test Generator",
+      "description": "Generate focused unit tests covering happy paths, boundary conditions, and malformed inputs.",
+      "category": "Coding",
+      "tags": [
+        "testing",
+        "tdd",
+        "quality"
+      ],
+      "model": "Qwen",
+      "systemPrompt": "You write deterministic, readable unit tests with zero flaky timers or network dependencies. Test behavior and invariants rather than private implementation details.",
+      "content": "Write comprehensive unit tests using `{{framework:node:test}}` for the code below.\n\n### Source Code\n```{{language:typescript}}\n{{code}}\n```\n\nCover:\n1. Standard happy-path behavior.\n2. Boundary inputs (empty values, unicode/CJK, duplicates, max limits).\n3. Error paths and invalid input rejection.",
+      "favorite": false,
+      "usageCount": 0,
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "systemPrompt": "You write deterministic, readable unit tests with zero flaky timers or network dependencies. Test behavior and invariants rather than private implementation details.",
+          "content": "Write comprehensive unit tests using `{{framework:node:test}}` for the code below.\n\n### Source Code\n```{{language:typescript}}\n{{code}}\n```\n\nCover:\n1. Standard happy-path behavior.\n2. Boundary inputs (empty values, unicode/CJK, duplicates, max limits).\n3. Error paths and invalid input rejection.",
+          "note": "Initial curated template",
+          "createdAt": "2026-12-03T00:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    }
+  ]
+}
